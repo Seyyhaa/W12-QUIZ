@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 import '../../models/grocery.dart';
@@ -43,10 +44,18 @@ class _NewItemState extends State<NewItem> {
 
   void onReset() {
     // Will be implemented later - Reset all fields to the initial values
+
   }
 
   void onAdd() {
     // Will be implemented later - Create and return the new grocery
+    final newGrocery = Grocery(
+      name: _nameController.text,
+      quantity: int.tryParse(_quantityController.text) ?? 1,
+      category: _selectedCategory,
+      id: '1',
+    );
+    Navigator.pop(context, newGrocery);
   }
 
   @override
@@ -74,18 +83,33 @@ class _NewItemState extends State<NewItem> {
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: DropdownButtonFormField<GroceryCategory>(
-                    initialValue: _selectedCategory,
-                    items: [  ],
+                  child:
+                   DropdownButtonFormField<GroceryCategory>(
+                    initialValue: _selectedCategory,  
+                    items: GroceryCategory.values.map((category) {
+                      return DropdownMenuItem<GroceryCategory>( 
+                        value: category,
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 15,
+                              height: 15,
+                              color: category.color,
+                            ),
+                            SizedBox(width: 10),
+                            Text(category.name.toUpperCase()),
+                          ],
+                        )
+                      );
+                    }).toList(),
                     onChanged: (value) {
                       if (value != null) {
                         setState(() {
                           _selectedCategory = value;
                         });
                       }
-                    },
+                    }, )
                   ),
-                ),
               ],
             ),
             const SizedBox(height: 12),
